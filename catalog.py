@@ -21,9 +21,12 @@ def normalize_isbn(text):
         if sum((10 - i) * digit for i, digit in enumerate(digits)) % 11 == 0:
             return code
     if re.fullmatch(r"97[89][0-9]{10}", code):
-        if sum(int(d) * (1 + 2 * (i % 2)) for i, d in enumerate(code)) % 10 == 0:
+        total = sum(int(d) * (1 + 2 * (i % 2)) for i, d in enumerate(code))
+        if total % 10 == 0:
             return code
-    raise ValueError("Проверьте ISBN. Нужен действительный ISBN-10 или ISBN-13.")
+    raise ValueError(
+        "Проверьте ISBN. Нужен действительный ISBN-10 или ISBN-13."
+    )
 
 
 @dataclass(frozen=True)
@@ -61,7 +64,8 @@ class OpenLibraryClient:
     FIELDS = "key,title,author_name,first_publish_year,edition_count"
 
     def search(self, mode, query, limit):
-        params = urlencode({mode: query, "limit": limit, "fields": self.FIELDS})
+        params = urlencode({mode: query, "limit": limit,
+                            "fields": self.FIELDS})
         request = Request(f"{self.URL}?{params}", headers={
             "Accept": "application/json",
             "User-Agent": "Books-LR4-V6/1.0 (educational prototype)",

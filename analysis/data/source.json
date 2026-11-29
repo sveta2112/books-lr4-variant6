@@ -1,0 +1,14 @@
+{
+  "source": "https://openlibrary.org/search.json",
+  "query": "subject_key:chess_problems",
+  "sort": "key",
+  "fields": [
+    "key",
+    "title",
+    "first_publish_year",
+    "edition_count"
+  ],
+  "collected_at": "2026-11-29T16:40:22+03:00",
+  "rows": 348,
+  "sha256": "d6529a1e1d4d3b405bf9ae806df0408b7f520bdbc363d050c07d83817d5808ab"
+}

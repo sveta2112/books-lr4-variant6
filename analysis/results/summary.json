@@ -1,0 +1,14 @@
+{
+  "received": 348,
+  "included": 346,
+  "excluded": 2,
+  "min_year": 1802,
+  "max_year": 2018,
+  "median_editions": 1.0,
+  "max_editions": 47,
+  "single_edition_count": 280,
+  "spearman": -0.09279037351578785,
+  "p_value": 0.0828,
+  "permutations": 9999,
+  "seed": 604
+}

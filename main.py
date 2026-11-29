@@ -58,8 +58,9 @@ class TelegramClient:
         except HTTPError as error:
             with error:
                 try:
-                    delay = json.load(error).get("parameters", {}).get("retry_after", 0)
-                except (ValueError, AttributeError, OSError):
+                    params = json.load(error).get("parameters", {})
+                    delay = int(params.get("retry_after", 0))
+                except (ValueError, TypeError, AttributeError, OSError):
                     delay = 0
             raise TelegramError(error.code, delay) from None
         except (URLError, OSError, ValueError):
@@ -132,7 +133,8 @@ def local_dialog():
 
 def main():
     parser = argparse.ArgumentParser(description="Каталог книг для Telegram")
-    parser.add_argument("--local", action="store_true", help="диалог без Telegram")
+    parser.add_argument("--local", action="store_true",
+                        help="диалог без Telegram")
     args = parser.parse_args()
     try:
         if args.local:
@@ -153,7 +155,7 @@ def main():
         print(error.message())
         return 1
     except sqlite3.Error:
-        print("Не удалось открыть хранилище. Проверьте права на папку проекта.")
+        print("Не удалось открыть хранилище. Проверьте доступ к папке проекта.")
         return 1
     return 0
 
